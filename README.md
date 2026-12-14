@@ -1,16 +1,15 @@
-# GenPulse — Autonomous Web-Verified Prediction Market
+# GenPulse — Autonomous Web-Verified Consensus Oracle
 
-**GenPulse** is a decentralized, autonomous prediction market built on **GenLayer** using **Intelligent Contracts**. It eliminates centralized oracles and human dispute bottlenecks by enabling smart contracts to fetch real-time web data and reach AI-powered consensus on real-world event outcomes.
+GenPulse is an Intelligent Contract built on GenLayer (`contracts/genpulse.py`) paired with an interactive React + TypeScript frontend (`frontend/`) powered by `genlayer-js`.
 
-## Core Features
-- **Oracle-Free Resolution:** Directly queries public web sources via GenLayer's `gl.get_webpage` capability to verify outcomes.
-- **Equivalence Principle Consensus:** Uses non-deterministic LLM evaluation (`gl.eq_principle_prompt_comparative`) across validators to ensure tamper-proof settlement.
-- **Simple Market Lifecycle:** Supports market creation, binary (`YES` / `NO`) position placement, and automated resolution.
+## Contract Call Path & Architecture
+- **Intelligent Contract (`contracts/genpulse.py`):** Implements `GenPulseOracle` with `analyze_narrative(topic, source_url)` to fetch live web sources (`gl.nondet.web.render`), evaluate sentiment via LLMs (`gl.nondet.exec_prompt`), and reach validator consensus (`gl.eq_principle.strict_eq`).
+- **Interactive Frontend (`frontend/`):** Uses `genlayer-js` (`frontend/src/lib/genlayer.ts`) to execute real on-chain `writeContract` (`analyze_narrative`) and `readContract` (`get_analysis`, `get_total_queries`) calls.
 
-## Project Structure
-```text
-genpulse/
-├── contracts/
-│   └── genpulse.py      # GenLayer Python Intelligent Contract
-├── index.html           # Lightweight interactive frontend interface
-└── README.md            # Project documentation
+## Running Locally
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
